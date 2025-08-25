@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <title>Lagrangelo – Login</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root{
+      --card-w: 680px;
+      --accent: #0b5ed7;   /* ボタンの青（Bootstrap風） */
+      --accent-hover:#0a53be;
+      --text:#1b1f23;
+      --muted:#6b7280;
+      --border:#e5e7eb;
+      --bg:#0b0c0f;        /* 背景の黒 */
+      --white:#fff;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; display:grid; place-items:center; background:var(--bg);
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      color:var(--text);
+    }
+    .card{
+      width:min(92vw, var(--card-w));
+      background:var(--white);
+      border:1px solid var(--border);
+      border-radius:16px;
+      padding:40px 48px 48px;
+      box-shadow:0 10px 35px rgba(0,0,0,.15);
+    }
+    .logo{
+      width:72px;height:72px;border-radius:50%;
+      display:grid;place-items:center;margin:0 auto 18px auto;
+      background:#111; color:#fff; font-weight:700; font-size:30px;
+    }
+    h1{
+      text-align:center; margin:0 0 8px 0; font-size:40px; font-weight:600;
+      letter-spacing:.2px;
+    }
+    .sub{
+      text-align:center; color:var(--muted); margin:0 0 28px 0; line-height:1.5;
+    }
+    label{display:block; font-size:15px; color:#0b4571; margin:8px 0 6px;}
+    .field{
+      position:relative; border:1px solid #c6d5e6; border-radius:8px; padding:6px 12px;
+    }
+    .field:focus-within{ outline:2px solid var(--accent); outline-offset:0 }
+    input[type="email"], input[type="password"]{
+      width:100%; border:none; outline:none; font-size:16px; padding:10px 6px;
+      background:transparent;
+    }
+    .eye{
+      position:absolute; right:10px; top:50%; transform:translateY(-50%);
+      width:36px;height:36px;border:none;background:transparent;cursor:pointer;opacity:.7;
+    }
+    .hint{ margin:10px 0 18px 0; }
+    .link{ color:var(--accent); font-weight:600; text-decoration:none; }
+    .btn{
+      width:100%; border:none; border-radius:8px; padding:14px 16px; font-size:20px;
+      background:var(--accent); color:#fff; cursor:pointer; margin-top:10px;
+    }
+    .btn:hover{ background:var(--accent-hover) }
+    .btn-dark{ background:#111; color:#fff; }
+    .center{ text-align:center }
+    .hidden{ display:none }
+    .msg{ margin:14px 0; font-size:14px }
+    .msg.error{ color:#b42318 }
+    .msg.success{ color:#1f7a1f }
+    .top-space{ margin-top:14px }
+    .section{
+      border:1px solid var(--border); padding:16px; border-radius:10px; margin-top:18px;
+      background:#fafafa;
+    }
+    footer{margin-top:16px;color:#9aa1aa;text-align:center;font-size:12px}
+  </style>
+</head>
+<body>
+  <main class="card" aria-label="Login card">
+    <!-- ロゴ：好きなSVG/画像に差し替えOK。今は “L” マーク -->
+    <div class="logo" aria-hidden="true">L</div>
+
+    <h1>Welcome</h1>
+    <p class="sub">Log in to <strong>Lagrangelo</strong> to continue to Production.</p>
+
+    <!-- 認証フォーム（ログイン） -->
+    <form id="loginForm" novalidate>
+      <label for="email">Email address<span aria-hidden="true">*</span></label>
+      <div class="field">
+        <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required />
+      </div>
+
+      <label for="password" class="top-space">Password<span aria-hidden="true">*</span></label>
+      <div class="field">
+        <input id="password" name="password" type="password" autocomplete="current-password" placeholder="••••••••" required />
+        <button type="button" class="eye" id="togglePw" aria-label="Show password">
+          <!-- 目のアイコン（SVG） -->
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7Z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="hint"><a class="link" href="#" onclick="alert('今回はデモのため未実装です');return false;">Forgot password?</a></div>
+
+      <button class="btn" id="btnLogin" type="submit">Continue</button>
+
+      <!-- Google ログイン -->
+      <div class="top-space">
+        <button id="btnGoogle" class="btn btn-dark" type="button">Sign in with Google</button>
+      </div>
+
+      <div id="msg" class="msg" role="status" aria-live="polite"></div>
+    </form>
+
+    <!-- 新規登録（メール/パス） -->
+    <section class="section" aria-label="Sign up section">
+      <h3 style="margin:0 0 10px 0;">Create an account</h3>
+
+      <label for="signupEmail">Email</label>
+      <div class="field">
+        <input id="signupEmail" type="email" placeholder="you@example.com" autocomplete="email" />
+      </div>
+
+      <label for="signupPassword" class="top-space">Password</label>
+      <div class="field">
+        <input id="signupPassword" type="password" placeholder="6文字以上" autocomplete="new-password" />
+      </div>
+
+      <button id="btnSignUp" class="btn" type="button">Sign up</button>
+    </section>
+
+    <!-- ログイン後表示 -->
+    <div id="after" class="center hidden" aria-live="polite">
+      <p class="msg success" id="statusText">loginできています</p>
+      <button class="btn" id="btnLogout" type="button" style="width:auto;padding:10px 16px;font-size:16px">Log out</button>
+    </div>
+
+    <footer>©Copylight Lagrangelo Yabe,Yoshimatsu,Sugano, 2025</footer>
+  </main>
+
+  <!-- Firebase SDKs（v10系） -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import {
+      getAuth, onAuthStateChanged,
+      signInWithEmailAndPassword, signOut,
+      GoogleAuthProvider, signInWithPopup,
+      createUserWithEmailAndPassword
+    } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+
+    //my firebase config
+  const firebaseConfig = {
+    apiKey: "AIzaSyBZabUBc38cEJkjhgLFeuenlwzivKrlhfM",
+    authDomain: "lagrangero-group4.firebaseapp.com",
+    projectId: "lagrangero-group4",
+    storageBucket: "lagrangero-group4.firebasestorage.app",
+    messagingSenderId: "767578251981",
+    appId: "1:767578251981:web:2d78f3df43d774e4b23f84",
+    measurementId: "G-NHYG9SP2NG"
+  };
+
+    // 初期化
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    // 要素
+    const form = document.getElementById('loginForm');
+    const email = document.getElementById('email');
+    const password = document.getElementById('password');
+    const msg = document.getElementById('msg');
+    const after = document.getElementById('after');
+    const btnLogout = document.getElementById('btnLogout');
+    const togglePw = document.getElementById('togglePw');
+
+    const btnLogin = document.getElementById('btnLogin');
+    const btnGoogle = document.getElementById('btnGoogle');
+    const btnSignUp = document.getElementById('btnSignUp');
+    const signupEmail = document.getElementById('signupEmail');
+    const signupPassword = document.getElementById('signupPassword');
+
+    // メッセージ表示ヘルパ
+    const say = (text, type="") => {
+      if (!msg) return;
+      msg.textContent = text || "";
+      msg.className = type ? `msg ${type}` : "msg";
+    };
+
+    // パスワード表示切替
+    togglePw.addEventListener('click', () => {
+      const type = password.type === 'password' ? 'text' : 'password';
+      password.type = type;
+      togglePw.setAttribute('aria-label', type === 'password' ? 'Show password' : 'Hide password');
+    });
+
+    // ===== ログイン（メール/パス） =====
+    const doLogin = async (e) => {
+      e && e.preventDefault();
+      say("");
+      const mail = email.value.trim();
+      const pass = password.value;
+      if (!mail || !pass) {
+        return say('メールとパスワードを入力してください。', 'error');
+      }
+      try {
+        await signInWithEmailAndPassword(auth, mail, pass);
+        // 成功後は onAuthStateChanged が UI を切り替える
+      } catch (err) {
+        const map = {
+          'auth/invalid-credential': 'メールまたはパスワードが正しくありません。',
+          'auth/user-not-found': 'ユーザーが見つかりません。',
+          'auth/wrong-password': 'パスワードが違います。',
+          'auth/too-many-requests': '試行回数が多すぎます。しばらくしてからお試しください。'
+        };
+        say(map[err.code] || ('ログインに失敗しました：' + err.code), 'error');
+      }
+    };
+    form.addEventListener('submit', doLogin);
+    btnLogin.addEventListener('click', doLogin);
+
+    // ===== Google ログイン =====
+    btnGoogle.addEventListener('click', async () => {
+      say("");
+      try {
+        const provider = new GoogleAuthProvider();
+        await signInWithPopup(auth, provider);
+      } catch (err) {
+        const map = {
+          'auth/popup-closed-by-user': 'ポップアップが閉じられました。もう一度お試しください。',
+          'auth/cancelled-popup-request': '別のポップアップ処理が進行中です。少し待って再実行してください。'
+        };
+        say(map[err.code] || `Googleログインに失敗しました：${err.code}`, 'error');
+      }
+    });
+
+    // ===== 新規登録（メール/パス） =====
+    btnSignUp.addEventListener('click', async () => {
+      say("");
+      const mail = signupEmail.value.trim();
+      const pass = signupPassword.value;
+      if (!mail || !pass) return say("新規登録にはメールとパスワードが必要です。","error");
+      if (pass.length < 6) return say("パスワードは6文字以上にしてください。","error");
+
+      try {
+        await createUserWithEmailAndPassword(auth, mail, pass);
+        say("アカウントを作成しました。ログイン済みです。","success");
+      } catch (err) {
+        const map = {
+          "auth/email-already-in-use": "このメールは既に登録されています。",
+          "auth/invalid-email": "メールアドレスの形式が正しくありません。",
+          "auth/weak-password": "パスワードが弱すぎます（6文字以上にしてください）。"
+        };
+        say(map[err.code] || `新規登録に失敗しました：${err.code}`, "error");
+      }
+    });
+
+    // ===== 状態監視：ログイン後のUI切替 =====
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        document.getElementById('statusText').textContent = 'loginできています';
+        form.classList.add('hidden');
+        after.classList.remove('hidden');
+        say("");
+      } else {
+        after.classList.add('hidden');
+        form.classList.remove('hidden');
+      }
+    });
+
+    // ===== ログアウト =====
+    btnLogout.addEventListener('click', () => signOut(auth));
+  </script>
+</body>
+</html>
