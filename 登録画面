@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Lagrangelo - Profile Registration</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0b5ed7",
+                        "background-light": "#f5f7f8",
+                        "background-dark": "#101822",
+                        "foreground-light": "#111827",
+                        "foreground-dark": "#f9fafb",
+                        "card-light": "#ffffff",
+                        "card-dark": "#1f2937",
+                        "subtle-light": "#6b7280",
+                        "subtle-dark": "#9ca3af",
+                        "input-light": "#f0f2f5",
+                        "input-dark": "#374151"
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.75rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 6px -1px rgb(0 0 0 / 0.07), 0 2px 4px -2px rgb(0 0 0 / 0.07)',
+                    }
+                },
+            },
+            plugins: [
+                require('@tailwindcss/forms'),
+            ],
+        }
+    </script>
+<style>
+         .form-input, .form-select, .form-textarea {
+            --tw-ring-color: transparent;
+         }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display">
+<div class="container mx-auto px-4 py-8 md:py-16">
+<div class="max-w-md mx-auto bg-card-light dark:bg-card-dark rounded-xl shadow-soft overflow-hidden">
+<div class="p-6 md:p-8">
+<div class="text-center">
+<h1 class="text-2xl font-bold text-foreground-light dark:text-foreground-dark">プロフィール登録</h1>
+<p class="mt-2 text-subtle-light dark:text-subtle-dark">プロフィール情報を入力してください</p>
+</div>
+<div class="mt-8 space-y-6">
+<div class="flex items-center gap-4">
+<div class="w-16 h-16 rounded-full bg-input-light dark:bg-input-dark flex-shrink-0">
+</div>
+<button class="w-full text-left px-4 py-2 bg-input-light dark:bg-input-dark rounded-lg text-foreground-light dark:text-foreground-dark hover:bg-primary/10 dark:hover:bg-primary/20">
+                            画像をアップロード
+                        </button>
+</div>
+<div>
+<label class="block text-sm font-medium text-subtle-light dark:text-subtle-dark mb-1" for="display-name">表示名</label>
+<input class="form-input w-full bg-input-light dark:bg-input-dark border-0 rounded-lg text-foreground-light dark:text-foreground-dark placeholder-subtle-light dark:placeholder-subtle-dark focus:ring-primary h-12 px-4" id="display-name" placeholder="Display Name" type="text"/>
+</div>
+<div>
+<label class="block text-sm font-medium text-subtle-light dark:text-subtle-dark mb-1" for="username">ユーザー名</label>
+<input class="form-input w-full bg-input-light dark:bg-input-dark border-0 rounded-lg text-foreground-light dark:text-foreground-dark placeholder-subtle-light dark:placeholder-subtle-dark focus:ring-primary h-12 px-4" id="username" placeholder="Username (ユニーク)" type="text"/>
+</div>
+<div>
+<label class="block text-sm font-medium text-subtle-light dark:text-subtle-dark mb-1" for="bio">自己紹介</label>
+<textarea class="form-textarea w-full bg-input-light dark:bg-input-dark border-0 rounded-lg text-foreground-light dark:text-foreground-dark placeholder-subtle-light dark:placeholder-subtle-dark focus:ring-primary p-4" id="bio" placeholder="200文字以内の短いテキストエリア" rows="4"></textarea>
+</div>
+<div>
+<label class="block text-sm font-medium text-subtle-light dark:text-subtle-dark mb-1" for="birthdate">生年月日</label>
+<input class="form-input w-full bg-input-light dark:bg-input-dark border-0 rounded-lg text-foreground-light dark:text-foreground-dark placeholder-subtle-light dark:placeholder-subtle-dark focus:ring-primary h-12 px-4" id="birthdate" type="date"/>
+</div>
+<div>
+<label class="block text-sm font-medium text-subtle-light dark:text-subtle-dark mb-1" for="gender">性別</label>
+<select class="form-select w-full bg-input-light dark:bg-input-dark border-0 rounded-lg text-foreground-light dark:text-foreground-dark focus:ring-primary h-12 px-4" id="gender">
+<option>選択してください</option>
+<option>男性</option>
+<option>女性</option>
+<option>その他</option>
+<option>無回答</option>
+</select>
+</div>
+<div>
+<label class="block text-sm font-medium text-subtle-light dark:text-subtle-dark mb-1" for="location">居住地</label>
+<input class="form-input w-full bg-input-light dark:bg-input-dark border-0 rounded-lg text-foreground-light dark:text-foreground-dark placeholder-subtle-light dark:placeholder-subtle-dark focus:ring-primary h-12 px-4" id="location" placeholder="例: 東京都" type="text"/>
+</div>
+</div>
+<div class="mt-8">
+<button class="w-full bg-primary text-white font-bold py-3 px-4 rounded-lg hover:bg-opacity-90 transition-colors duration-200">
+                        保存
+                    </button>
+<a class="block text-center mt-4 text-sm text-subtle-light dark:text-subtle-dark hover:text-primary dark:hover:text-primary" href="#">
+                        キャンセル
+                    </a>
+</div>
+</div>
+</div>
+</div>
+
+
+</body></html>
